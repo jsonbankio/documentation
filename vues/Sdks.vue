@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { useRouter } from "vue-router";
+import { useRouter } from "vitepress";
 import PageHeader from "../components/PageHeader.vue";
 
 const $router = useRouter();
@@ -47,39 +47,23 @@ const languages = ref<Lang[]>([
 
 function onLangClick(lang: Lang) {
   if (!lang.active || !lang.route) return;
-  $router.push(lang.route);
+  $router.go(lang.route);
 }
 </script>
 
 <template>
   <div class="whiteboard">
-    <PageHeader title="Software Development Kits" icon="fad fa-code" />
+    <!--    <PageHeader title="Software Development Kits" icon="fad fa-code" />-->
 
     <section
-      class="
-        max-w-4xl
-        mx-auto
-        mb-20
-        bg-gray-800
-        mt-16
-        rounded-md
-        text-white
-        p-5
-      "
+      class="max-w-4xl mx-auto mb-20 bg-gray-800 rounded-md text-white p-5"
     >
       <h2 class="text-center text-xl">
         Select <strong class="text-yellow-500">Language</strong>
       </h2>
 
       <div
-        class="
-          grid grid-col-1
-          sm:grid-cols-2
-          md:grid-cols-3
-          lg:grid-cols-4
-          gap-3
-          mt-10
-        "
+        class="grid grid-col-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mt-10"
       >
         <template v-for="lang in languages">
           <div @click.prevent="onLangClick(lang)" class="col-span-1 lang">

@@ -54,6 +54,7 @@ export default defineUserConfig({
   theme: defaultTheme({
     navbar: [
       { text: "Home", link: "/" },
+      // { text: "API", link: "/api" },
       {
         text: "SDKs",
         children: [
@@ -94,10 +95,12 @@ export default defineUserConfig({
     ],
   }),
 
+  // @ts-ignore
   bundler: viteBundler({
     viteOptions: {
       css: {
         postcss: {
+          // @ts-ignore
           plugins: [tailwindcss, autoprefixer],
         },
       },

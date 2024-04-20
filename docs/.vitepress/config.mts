@@ -1,0 +1,107 @@
+import {defineConfig} from 'vitepress'
+import tailwindcss from "tailwindcss";
+import autoprefixer from "autoprefixer";
+
+// https://vitepress.dev/reference/site-config
+export default defineConfig({
+    lang: "en-US",
+    title: "JsonBank Documentation",
+    description: "Official JsonBank Documentation and SDKs",
+    head: [
+        [
+            "link",
+            {
+                rel: "canonical",
+                href: "https://docs.jsonbank.io",
+            },
+        ],
+        [
+            "link",
+            {
+                rel: "stylesheet",
+                href: "https://fonts.googleapis.com/css2?family=Fira+Code:wght@480&family=PT+Sans&family=Roboto+Condensed&display=swap",
+            },
+        ],
+        [
+            "link",
+            {
+                rel: "stylesheet",
+                href: "/icons/css/all.min.css",
+            },
+        ],
+        // favicon
+        ["link", {rel: "icon", href: "/favicon.ico"}],
+    ],
+    themeConfig: {
+        // https://vitepress.dev/reference/default-theme-config
+        // nav: [
+        //     {text: 'Home', link: '/'},
+        //     {text: 'Examples', link: '/markdown-examples'}
+        // ],
+        nav: [
+            { text: "Home", link: "/" },
+            // { text: "API", link: "/api" },
+            {
+                text: "SDKs",
+                items: [
+                    {
+                        text: "Choose your language",
+                        link: "/sdks/",
+                    },
+                    {
+                        text: "Javascript",
+                        link: "/sdks/javascript/",
+                    },
+                    {
+                        text: "GoLang",
+                        link: "/sdks/golang/",
+                    },
+                    {
+                        text: "Rust",
+                        link: "/sdks/rust/",
+                    },
+                ],
+            },
+            { text: "Webhooks", link: "/webhooks/" },
+            { text: "Github", link: "https://github.com/jsonbankio" },
+            { text: "Twitter", link: "https://twitter.com/jsonbank" },
+            {
+                text: "Links",
+                items: [
+                    {
+                        text: "jsonbank.io",
+                        link: "https://jsonbank.io",
+                    },
+                    {
+                        text: "blog.jsonbank.io",
+                        link: "https://blog.jsonbank.io",
+                    },
+                ],
+            },
+        ],
+
+        sidebar: [
+            {
+                text: 'Examples',
+                items: [
+                    {text: 'Markdown Examples', link: '/markdown-examples'},
+                    {text: 'Runtime API Examples', link: '/api-examples'}
+                ]
+            }
+        ],
+
+        socialLinks: [
+            {icon: 'github', link: 'https://github.com/vuejs/vitepress'}
+        ]
+    },
+    markdown: {
+        code: {lineNumbers: false},
+    },
+    vite: {
+        css: {
+            postcss: {
+                plugins: [tailwindcss, autoprefixer],
+            },
+        }
+    }
+})
