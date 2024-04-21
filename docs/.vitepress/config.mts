@@ -32,6 +32,7 @@ export default defineConfig({
         // favicon
         ["link", {rel: "icon", href: "/favicon.ico"}],
     ],
+
     themeConfig: {
         // https://vitepress.dev/reference/default-theme-config
         // nav: [
@@ -63,8 +64,6 @@ export default defineConfig({
                 ],
             },
             { text: "Webhooks", link: "/webhooks/" },
-            { text: "Github", link: "https://github.com/jsonbankio" },
-            { text: "Twitter", link: "https://twitter.com/jsonbank" },
             {
                 text: "Links",
                 items: [
@@ -80,18 +79,19 @@ export default defineConfig({
             },
         ],
 
-        sidebar: [
-            {
-                text: 'Examples',
-                items: [
-                    {text: 'Markdown Examples', link: '/markdown-examples'},
-                    {text: 'Runtime API Examples', link: '/api-examples'}
-                ]
-            }
-        ],
+        // sidebar: [
+        //     {
+        //         text: 'Examples',
+        //         items: [
+        //             {text: 'Markdown Examples', link: '/markdown-examples'},
+        //             {text: 'Runtime API Examples', link: '/api-examples'}
+        //         ]
+        //     }
+        // ],
 
         socialLinks: [
-            {icon: 'github', link: 'https://github.com/vuejs/vitepress'}
+            {icon: 'github', link: 'https://github.com/jsonbankio'},
+            {icon: 'twitter', link: 'https://twitter.com/jsonbank'},
         ]
     },
     markdown: {

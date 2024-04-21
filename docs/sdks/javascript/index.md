@@ -16,20 +16,14 @@ JsonBank class can be initialized with or without api keys.
 <br>
 Api Keys are only required when you want to access **private/secured** documents
 
-<CodeGroup>
-  <CodeGroupItem title="Without Api Keys">
-
-```typescript
+::: code-group
+```typescript [Without Api Keys]
 const {JsonBank} = require("jsonbank")
 
 const jsb = new JsonBank();
 ```
 
-  </CodeGroupItem>
-
-  <CodeGroupItem title="With Api Keys" >
-
-```typescript
+```typescript [With Api Keys]
 const {JsonBank} = require("jsonbank")
 
 // Initialize with Api keys.
@@ -43,9 +37,7 @@ const jsb = new JsonBank({
 // authenticate the api keys
 await jsb.authenticate();
 ```
-
-  </CodeGroupItem>
-</CodeGroup>
+:::
 
 ### Public Api Key
 
@@ -68,7 +60,7 @@ await jsb.authenticate();
 jsb.isAuthenticated() // true
 ```
 
-## Public Content
+## Public Content Methods
 Public contents do not require authentication.
 
 ### getDocumentMeta()
@@ -76,10 +68,9 @@ Get a public document `meta` details either by `id` or `path`.
 Does not return the content of the document.
 To get the content, use [getContent](#getcontent) method.
 
-<CodeGroup>
-  <CodeGroupItem title="Code">
+::: code-group
 
-```typescript
+```typescript [Code]
 const meta = await jsb.getDocumentMeta("id_or_path");
 // result is of type "JSB_Response.ContentMeta"
 console.log(meta.id) // id of the document
@@ -90,11 +81,7 @@ console.log(meta.updatedAt) // date of last update
 console.log(meta.createdAt) // date of creation
 ```
 
-  </CodeGroupItem>
-
-  <CodeGroupItem title="Result" >
-
-```typescript
+```typescript [Result]
  type ContentMeta = {
   id: string;
   project: string;
@@ -107,9 +94,7 @@ console.log(meta.createdAt) // date of creation
   createdAt: string;
 };
 ```
-
-  </CodeGroupItem>
-</CodeGroup>
+:::
 
 
 ### getContent()
@@ -135,21 +120,16 @@ It returns the json parsed object.
 
 **Note:** Referenced file must be a public json file.
 
-<CodeGroup>
-  <CodeGroupItem title="Code">
+::: code-group
 
-```typescript
+```typescript [Code]
 await jsb.getGithubContent("org/repo/file.json");
 
 // example
 await jsb.getGithubContent("jsonbankio/documentation/github-test.json")
 ```
 
-  </CodeGroupItem>
-
-  <CodeGroupItem title="Result" >
-
-```json5
+```json5 [Result]
 // This is the content of the json file.
 {
   "name": "github-test.json",
@@ -157,38 +137,30 @@ await jsb.getGithubContent("jsonbankio/documentation/github-test.json")
 }
 ```
 
-  </CodeGroupItem>
-</CodeGroup>
+:::
 
 ### getGitHubContentAsString()
 Same as [getGitHubContent](#getgithubcontent) but returns the content as a string.
 
 **Note:** Referenced file must be a public json file.
 
-<CodeGroup>
-  <CodeGroupItem title="Code">
+::: code-group
 
-```typescript
+```typescript [Code]
 await jsb.getGithubContentAsString("org/repo/file.json");
 
 // example
 await jsb.getGithubContentAsString("jsonbankio/documentation/github-test.json")
 ```
 
-  </CodeGroupItem>
-
-  <CodeGroupItem title="Result">
-
-```text
+```text [Result]
 {"name": "github-test.json", "purpose": "This file is used to test the github json fetcher"}
 ```
-
-  </CodeGroupItem>
-</CodeGroup>
+:::
 
 
 
 ## Access Own Content
 To access your own content, you need to authenticate with your api keys.
 
-See [With Api Keys](#withapikeys) for more details.
+See [With Api Keys](#initialize) for more details.
