@@ -14,10 +14,8 @@ JsonBank can be initialized with or without api keys.
 <br>
 Api Keys are only required when you want to access **private/secured** documents
 
-<CodeGroup>
-  <CodeGroupItem title="Without Api Keys">
-
-```go
+::: code-group
+```go [Without Api Keys]
 package main
 
 import "github.com/jsonbankio/go-sdk"
@@ -28,11 +26,7 @@ func main() {
 }
 ```
 
-  </CodeGroupItem>
-
-  <CodeGroupItem title="With Api Keys" >
-
-```go
+```go [With Api Keys]
 package main
 
 import "github.com/jsonbankio/go-sdk"
@@ -47,17 +41,12 @@ func main() {
 	})
 }
 ```
+:::
 
-  </CodeGroupItem>
-</CodeGroup>
+### Access Keys
 
-### Public Api Key
-
-The public api key is a **READONLY** key used to read **public** or **private** documents.
-
-### Private Api Key
-
-The private api key is a **WRITE-ONLY** key used to **create/update**  documents.
+- The public api key is a **READONLY** key used to read **public** or **private** documents.
+- The private api key is a **WRITE-ONLY** key used to **create/update**  documents.
 
 ### Check Authentication
 
@@ -75,14 +64,14 @@ fmt.Println("Authenticated:", jsb.Authenticated())
 fmt.Println("Authenticated as:", authenticated.Username)
 ```
 
-## Public Content
+## Public Content Methods
 
 Public contents do not require authentication.
 
 ### GetDocumentMeta()
 
 Get a public document `meta` details either by `id` or `path`.
-Does not return the content of the document.
+This method does not return the content of the document.
 To get the content, use [GetContent](#getcontent) method.
 
 ```go
@@ -108,7 +97,7 @@ if err != nil {
     panic(err)
 }
 
-// data is of any type
+// data is of type interface{} i.e any type
 // so you can use it as you want
 
 // as a map
@@ -120,7 +109,7 @@ formattedContent := content.([]interface{})
 
 ### GetGitHubContent()
 
-Grab a public json file from github. This will read from the `default` branch of the repo.
+Get the contents of a public json file from github. This will read from the `default` branch of the repo.
 
 ```go
 data, err := jsb.GetGithubContent("org/repo/file.json");
