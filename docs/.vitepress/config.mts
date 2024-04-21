@@ -90,9 +90,13 @@ export default defineConfig({
         // ],
 
         socialLinks: [
-            {icon: 'github', link: 'https://github.com/jsonbankio'},
-            {icon: 'twitter', link: 'https://twitter.com/jsonbank'},
-        ]
+            {icon: "github", link: "https://github.com/jsonbankio"},
+            {icon: "twitter", link: "https://twitter.com/jsonbank"},
+        ],
+
+        search: {
+            provider: "local",
+        }
     },
     markdown: {
         code: {lineNumbers: false},
