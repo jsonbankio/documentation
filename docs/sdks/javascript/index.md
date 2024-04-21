@@ -52,8 +52,7 @@ The private api key is a **WRITE-ONLY** key used to **create/update**  documents
 To check if the user is authenticated, use the `isAuthenticated` method.
 <br> Make sure to have called `authenticate` method before.
 
-```typescript 
-// somewhere in your code
+```typescript
 await jsb.authenticate();
 
 // check if the user is authenticated
@@ -129,8 +128,7 @@ await jsb.getGithubContent("org/repo/file.json");
 await jsb.getGithubContent("jsonbankio/documentation/github-test.json")
 ```
 
-```json5 [Result]
-// This is the content of the json file.
+```json [Result]
 {
   "name": "github-test.json",
   "purpose": "This file is used to test the github json fetcher"
