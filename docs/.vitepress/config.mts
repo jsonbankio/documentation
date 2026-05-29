@@ -79,15 +79,24 @@ export default defineConfig({
             },
         ],
 
-        // sidebar: [
-        //     {
-        //         text: 'Examples',
-        //         items: [
-        //             {text: 'Markdown Examples', link: '/markdown-examples'},
-        //             {text: 'Runtime API Examples', link: '/api-examples'}
-        //         ]
-        //     }
-        // ],
+        // Left sidebar: persistent quick shortcuts to each SDK, so the languages
+        // aren't only reachable via the nav dropdown. Within-page navigation
+        // (getDocumentMeta(), ...) lives in the right-hand outline below.
+        sidebar: [
+            {
+                text: "SDKs",
+                items: [
+                    { text: "JavaScript", link: "/sdks/javascript/" },
+                    { text: "GoLang", link: "/sdks/golang/" },
+                    { text: "Rust", link: "/sdks/rust/" },
+                ],
+            },
+            { text: "Webhooks", link: "/webhooks/" },
+        ],
+
+        // Right-hand "On this page" outline: show h2 + h3 so the SDK methods
+        // (### getDocumentMeta(), ### getContent(), ...) are listed.
+        outline: "deep",
 
         socialLinks: [
             {icon: "github", link: "https://github.com/jsonbankio"},
