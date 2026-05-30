@@ -31,6 +31,14 @@ export default defineConfig({
         ],
         // favicon
         ["link", {rel: "icon", href: "/favicon.ico"}],
+        // social / open graph
+        ["meta", { property: "og:type", content: "website" }],
+        ["meta", { property: "og:title", content: "JsonBank Documentation" }],
+        ["meta", { property: "og:description", content: "Official JsonBank Documentation and SDKs — store and serve JSON via API and SDKs." }],
+        ["meta", { property: "og:url", content: "https://docs.jsonbank.io" }],
+        ["meta", { name: "twitter:card", content: "summary" }],
+        ["meta", { name: "twitter:title", content: "JsonBank Documentation" }],
+        ["meta", { name: "twitter:description", content: "Official JsonBank Documentation and SDKs." }],
     ],
 
     themeConfig: {
@@ -41,7 +49,7 @@ export default defineConfig({
         // ],
         nav: [
             { text: "Home", link: "/" },
-            // { text: "API", link: "/api" },
+            { text: "Concepts", link: "/concepts/" },
             {
                 text: "SDKs",
                 items: [
@@ -87,6 +95,7 @@ export default defineConfig({
         // aren't only reachable via the nav dropdown. Within-page navigation
         // (getDocumentMeta(), ...) lives in the right-hand outline below.
         sidebar: [
+            { text: "Concepts", link: "/concepts/" },
             {
                 text: "SDKs",
                 items: [

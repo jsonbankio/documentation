@@ -18,7 +18,7 @@ jsonbank = "0.1"
 ## Initialization
 
 The JsonBank struct can be initialized with or without api keys.
-Api Keys are only required when you want to access **protected/private** documents.
+Api keys are only needed to read your own **private** documents or to create/update them. Public documents need no keys.
 
 ### Without Api Keys
 
@@ -31,7 +31,7 @@ fn main() {
     let jsb = JsonBank::new_without_config();
 
     // get public content
-    let data: JsonValue = jsb.get_content("id_or_path").unwrap();
+    let data: JsonValue = jsb.get_content("jsonbank/sdk-test/index.json").unwrap();
 
     println!("{:?}", data);
 }
@@ -135,6 +135,16 @@ assert_eq!(content[1], "MultiType Array");
 assert_eq!(content[2].as_object().unwrap()["name"], "github-test-array.json");
 ```
 
+## More Methods
+
+Beyond the public reads above, the Rust SDK also supports **authenticated** operations — reading your own private documents, creating, updating and deleting documents, folders, and file uploads — the same surface as the other SDKs. Rust's types make the exact shapes self-documenting, so head to [docs.rs](https://docs.rs/jsonbank/latest/jsonbank) for the full method list and signatures.
+
 ## Full Documentation
 
 For more information, check out the [docs.rs](https://docs.rs/jsonbank/latest/jsonbank) page.
+
+## Next steps
+
+- [Concepts](/concepts/) — projects, paths, public vs private, and the key model.
+- [Webhooks](/webhooks/) — get notified when your documents change.
+- [Browse the other SDKs](/sdks/)

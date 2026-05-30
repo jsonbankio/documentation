@@ -32,7 +32,7 @@ Jsonbank webhooks have a timeout of **10 seconds**, this means your endpoint mus
 
 <Note > Make sure you don't run <b>Heavy Tasks</b> on your endpoint so it can meet to time.</Note>
 
-### Error/Retires
+### Error/Retries
 
 If for some reason your endpoint does not return the expected response i.e `200` status, missing `jsb_code`, **OR** Timeout your endpoint will be retried **3 times** with a space of **1 minute** before it will be marked as **broken**.
 
@@ -52,7 +52,7 @@ For now only <b>File</b> events are supported.
 ```ts
 {
     jsb_code: string, // Random 6 digits code.
-    event: "file.updated"
+    event: "file.updated",
     fileId: string // updated file's Id.
 }
 ```
@@ -62,7 +62,7 @@ For now only <b>File</b> events are supported.
 ```ts
 {
     jsb_code: string, // Random 6 digits code.
-    event: "file.deleted"
-    fileId: string // updated file's Id.
+    event: "file.deleted",
+    fileId: string // deleted file's Id.
 }
 ```

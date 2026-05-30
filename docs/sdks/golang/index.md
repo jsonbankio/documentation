@@ -45,8 +45,8 @@ func main() {
 
 ### Access Keys
 
-- The public api key is a **READONLY** key used to read **public** or **private** documents.
-- The private api key is a **WRITE-ONLY** key used to **create/update**  documents.
+- **Public key** — read-only. Use it to `Authenticate()` and to read your own **private** documents. Public documents need no key at all.
+- **Private key** — write-only, only needed to **create**, **update** or **delete** documents.
 
 ### Check Authentication
 
@@ -432,3 +432,9 @@ Common error codes:
 <code>HasOwnDocument()</code> returns <code>false</code> instead of an error, and the
 <code>...IfNotExists()</code> methods return the existing item with <code>Exists: true</code>.
 </Note>
+
+## Next steps
+
+- [Concepts](/concepts/) — projects, paths, public vs private, and the key model.
+- [Webhooks](/webhooks/) — get notified when your documents change.
+- [Browse the other SDKs](/sdks/)

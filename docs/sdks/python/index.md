@@ -39,11 +39,11 @@ jsb.authenticate()
 
 ### Public Api Key
 
-The public api key is a **READONLY** key used to read **public** or **private** documents.
+A **read-only** key. Use it to `authenticate()` and to read your own **private** documents. Public documents need no key at all.
 
 ### Private Api Key
 
-The private api key is a **WRITE-ONLY** key used to **create/update**  documents.
+A **write-only** key, only needed to **create**, **update** or **delete** documents.
 
 ### Check Authentication
 
@@ -405,3 +405,9 @@ Some methods don't raise, they return a value instead:
 <code>delete_document()</code> returns <code>deleted=False</code>,
 and the <code>..._if_not_exists()</code> methods return the existing item with <code>exists=True</code>.
 </Note>
+
+## Next steps
+
+- [Concepts](/concepts/) — projects, paths, public vs private, and the key model.
+- [Webhooks](/webhooks/) — get notified when your documents change.
+- [Browse the other SDKs](/sdks/)
