@@ -5,7 +5,7 @@ sidebar: false
 contributors: false
 hero:
   name: "JsonBank SDKs"
-  tagline: "Working with Javascript, Go or Rust? We have SDKs for you."
+  tagline: "Working with Javascript, Go, Python or Rust? We have SDKs for you."
 ---
 
 

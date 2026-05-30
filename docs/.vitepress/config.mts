@@ -61,6 +61,10 @@ export default defineConfig({
                         text: "Rust",
                         link: "/sdks/rust/",
                     },
+                    {
+                        text: "Python",
+                        link: "/sdks/python/",
+                    },
                 ],
             },
             { text: "Webhooks", link: "/webhooks/" },
@@ -89,6 +93,7 @@ export default defineConfig({
                     { text: "JavaScript", link: "/sdks/javascript/" },
                     { text: "GoLang", link: "/sdks/golang/" },
                     { text: "Rust", link: "/sdks/rust/" },
+                    { text: "Python", link: "/sdks/python/" },
                 ],
             },
             { text: "Webhooks", link: "/webhooks/" },

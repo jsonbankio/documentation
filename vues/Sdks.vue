@@ -37,6 +37,8 @@ const languages = ref<Lang[]>([
   {
     name: "Python",
     icons: ["fa-brands fa-python"],
+    active: true,
+    route: "/sdks/python/index.html",
   },
 
   {
