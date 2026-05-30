@@ -59,7 +59,7 @@ function onLangClick(lang: Lang) {
       class="max-w-4xl mx-auto mb-20 bg-gray-800 rounded-md text-white p-5"
     >
       <h2 class="text-center text-xl">
-        Select <strong class="text-yellow-500">Language</strong>
+        Select <strong class="text-indigo-300 font-extrabold">Language</strong>
       </h2>
 
       <div
@@ -82,15 +82,15 @@ function onLangClick(lang: Lang) {
                     :class="[
                       icon,
                       lang.active
-                        ? 'text-green-300'
-                        : 'text-indigo-200 opacity-60',
+                        ? 'text-indigo-300'
+                        : 'text-gray-400 opacity-60',
                     ]"
                   ></i>
                 </div>
               </template>
             </div>
             <div>
-              <strong class="text-yellow-400 text-lg"
+              <strong class="font-bold text-lg"
                 >{{ lang.name }} SDK</strong
               >
               <h6 v-if="!lang.active" class="text-sm text-gray-400">
