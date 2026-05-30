@@ -4,3 +4,4 @@ node_modules
 .idea
 docs/.vitepress/dist
 docs/.vitepress/cache
+CLAUDE.md
