@@ -50,6 +50,7 @@ export default defineConfig({
         nav: [
             { text: "Home", link: "/" },
             { text: "Concepts", link: "/concepts/" },
+            { text: "JSB Query", link: "/jsb-query/" },
             {
                 text: "SDKs",
                 items: [
@@ -96,6 +97,7 @@ export default defineConfig({
         // (getDocumentMeta(), ...) lives in the right-hand outline below.
         sidebar: [
             { text: "Concepts", link: "/concepts/" },
+            { text: "JSB Query", link: "/jsb-query/" },
             {
                 text: "SDKs",
                 items: [

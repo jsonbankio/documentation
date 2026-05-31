@@ -66,5 +66,6 @@ convenience for reading JSON you already keep in a repo.
 
 ## Next steps
 
+- [JSB Query](/jsb-query/) — shape any document's JSON right in the request URL.
 - Pick an SDK: [JavaScript](/sdks/javascript/), [Go](/sdks/golang/), [Python](/sdks/python/) or [Rust](/sdks/rust/)
 - [Webhooks](/webhooks/) — get notified when your documents change.
