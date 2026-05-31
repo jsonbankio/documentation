@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { useRouter } from "vue-router";
+import { useRouter } from "vitepress";
 import PageHeader from "../components/PageHeader.vue";
 
 const $router = useRouter();
@@ -37,6 +37,8 @@ const languages = ref<Lang[]>([
   {
     name: "Python",
     icons: ["fa-brands fa-python"],
+    active: true,
+    route: "/sdks/python/index.html",
   },
 
   {
@@ -47,39 +49,23 @@ const languages = ref<Lang[]>([
 
 function onLangClick(lang: Lang) {
   if (!lang.active || !lang.route) return;
-  $router.push(lang.route);
+  $router.go(lang.route);
 }
 </script>
 
 <template>
   <div class="whiteboard">
-    <PageHeader title="Software Development Kits" icon="fad fa-code" />
+    <!--    <PageHeader title="Software Development Kits" icon="fad fa-code" />-->
 
     <section
-      class="
-        max-w-4xl
-        mx-auto
-        mb-20
-        bg-gray-800
-        mt-16
-        rounded-md
-        text-white
-        p-5
-      "
+      class="max-w-4xl mx-auto mb-20 bg-gray-800 rounded-md text-white p-5"
     >
       <h2 class="text-center text-xl">
-        Select <strong class="text-yellow-500">Language</strong>
+        Select <strong class="text-indigo-300 font-extrabold">Language</strong>
       </h2>
 
       <div
-        class="
-          grid grid-col-1
-          sm:grid-cols-2
-          md:grid-cols-3
-          lg:grid-cols-4
-          gap-3
-          mt-10
-        "
+        class="grid grid-col-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mt-10"
       >
         <template v-for="lang in languages">
           <div @click.prevent="onLangClick(lang)" class="col-span-1 lang">
@@ -98,15 +84,15 @@ function onLangClick(lang: Lang) {
                     :class="[
                       icon,
                       lang.active
-                        ? 'text-green-300'
-                        : 'text-indigo-200 opacity-60',
+                        ? 'text-indigo-300'
+                        : 'text-gray-400 opacity-60',
                     ]"
                   ></i>
                 </div>
               </template>
             </div>
             <div>
-              <strong class="text-yellow-400 text-lg"
+              <strong class="font-bold text-lg"
                 >{{ lang.name }} SDK</strong
               >
               <h6 v-if="!lang.active" class="text-sm text-gray-400">

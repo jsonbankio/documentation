@@ -2,3 +2,6 @@ node_modules
 .temp
 .cache
 .idea
+docs/.vitepress/dist
+docs/.vitepress/cache
+CLAUDE.md

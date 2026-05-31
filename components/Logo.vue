@@ -18,18 +18,17 @@
 </template>
 
 <script lang="ts">
-  import { defineComponent } from "vue";
-
-  export default defineComponent({
-    name: "Logo",
-    props: {
-      innerClass: { type: String, default: "text-gray-900 dark:text-white" },
-      shortVersion: { type: Boolean, default: false },
+import { defineComponent } from "vue";
+export default defineComponent({
+  name: "Logo",
+  props: {
+    innerClass: { type: String, default: "text-gray-900 dark:text-white" },
+    shortVersion: { type: Boolean, default: false },
+  },
+  computed: {
+    spanClass() {
+      return `font-normal ${(this as any).innerClass}`.trim();
     },
-    computed: {
-      spanClass() {
-        return `font-normal ${(this as any).innerClass}`.trim();
-      },
-    },
-  });
+  },
+});
 </script>
