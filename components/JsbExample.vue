@@ -2,9 +2,11 @@
 import { ref, computed } from "vue";
 
 // A reusable, runnable JSB Query example.
-// Today it shows a `curl` tab; the design (code tab(s) + one shared result panel)
-// is so SDK tabs (JavaScript, Go, …) can slot in later without a rewrite — they'd
-// all run the same request and share the same live result.
+// It shows the same query two ways — a `curl` tab and a `js` tab (the JavaScript
+// SDK's query helpers) — both auto-derived from one source (the `query` + `extra`
+// props). The Run button is shared: it does the same HTTP request and shows the
+// same JSON, since the SDK ultimately makes that same call. More language tabs
+// (Go, Python) can slot in the same way later.
 const props = withDefaults(
   defineProps<{
     doc: string; // path after /f/, e.g. "jsonbank/tests/countries.json"
@@ -15,6 +17,15 @@ const props = withDefaults(
 );
 
 const API = "https://api.jsonbank.io/f/";
+
+// The 32 filters the query server accepts — used to decide if a `js` tab makes
+// sense (e.g. the "unknown filter" error example stays curl-only).
+const MODIFIERS = new Set([
+  "chunk", "first", "last", "nth", "reverse", "slice", "take", "takeRight",
+  "mapPick", "mapOmit", "get", "at", "has", "keys", "values", "omit", "pick",
+  "castArray", "isArray", "find", "findLast", "filter", "size", "every",
+  "orderBy", "sortBy", "reject", "shuffle", "map", "max", "min", "sum",
+]);
 
 function extraPairs(): [string, string][] {
   const out: [string, string][] = [];
@@ -27,6 +38,13 @@ function extraPairs(): [string, string][] {
   return out;
 }
 
+const extraMap = computed(() => {
+  const m: Record<string, string> = {};
+  for (const [k, v] of extraPairs()) m[k] = v;
+  return m;
+});
+
+// ---- curl tab ----
 // The real URL we fetch (URLSearchParams encodes everything safely).
 const fetchUrl = computed(() => {
   const url = new URL(API + props.doc);
@@ -41,6 +59,47 @@ const curl = computed(() => {
   return `curl '${API}${props.doc}?${qs}'`;
 });
 
+// ---- js tab (auto-derived from the same query) ----
+function jsArg(arg: string): string {
+  const m = arg.match(/^(var|raw|json)\((.+)\)$/);
+  if (m) {
+    const type = m[1];
+    const val = extraMap.value[m[2]] ?? "";
+    if (type === "var") return `$var(${JSON.stringify(val)})`;
+    if (type === "raw") return `$raw(${JSON.stringify(val)})`;
+    return `$json(${val})`; // json: the param value is JSON text → valid JS literal
+  }
+  if (/^-?\d+$/.test(arg)) return arg; // number
+  return JSON.stringify(arg); // quoted string
+}
+
+const hasJs = computed(() =>
+  props.query
+    .split(",")
+    .filter(Boolean)
+    .every((f) => MODIFIERS.has(f.split("-")[0]))
+);
+
+const jsCode = computed(() => {
+  const filters = props.query.split(",").filter(Boolean);
+  const used = new Set<string>();
+  const calls = filters.map((f) => {
+    const parts = f.split("-");
+    used.add(parts[0]);
+    return `${parts[0]}(${parts.slice(1).map(jsArg).join(", ")})`;
+  });
+  const destruct = `const { ${[...used].join(", ")} } = jsb_query_filters();`;
+  // getContent accepts a single JSBQuery or an array — only use the array when chaining.
+  const arg =
+    calls.length === 1
+      ? calls[0]
+      : `[\n${calls.map((c) => `  ${c}`).join(",\n")}\n]`;
+  return `${destruct}\n\nawait jsb.getContent(${JSON.stringify(props.doc)}, ${arg});`;
+});
+
+const tab = ref<"curl" | "js">("curl");
+
+// ---- shared run ----
 type State = "idle" | "loading" | "done" | "error";
 const state = ref<State>("idle");
 const status = ref<number | null>(null);
@@ -66,19 +125,22 @@ async function run() {
 <template>
   <div class="jsb-example">
     <div class="jsb-tabs">
-      <span class="jsb-tab active">curl</span>
-      <!-- future: JavaScript / Go / Python tabs slot in here -->
+      <button class="jsb-tab" :class="{ active: tab === 'curl' }" @click="tab = 'curl'">
+        curl
+      </button>
+      <button v-if="hasJs" class="jsb-tab" :class="{ active: tab === 'js' }" @click="tab = 'js'">
+        js
+      </button>
     </div>
 
-    <pre class="jsb-code"><code>{{ curl }}</code></pre>
+    <pre v-if="tab === 'js' && hasJs" class="jsb-code"><code>{{ jsCode }}</code></pre>
+    <pre v-else class="jsb-code"><code>{{ curl }}</code></pre>
 
     <div class="jsb-actions">
       <button class="jsb-run" :disabled="state === 'loading'" @click="run">
         {{ state === "loading" ? "Running…" : "▸ Run" }}
       </button>
-      <span v-if="status !== null" class="jsb-status" :class="state">
-        {{ status }}
-      </span>
+      <span v-if="status !== null" class="jsb-status" :class="state">{{ status }}</span>
     </div>
 
     <pre v-if="result" class="jsb-result" :class="{ err: state === 'error' }"><code>{{ result }}</code></pre>
@@ -95,15 +157,21 @@ async function run() {
 }
 .jsb-tabs {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   padding: 6px 12px;
   border-bottom: 1px solid var(--vp-c-divider);
-  font-size: 13px;
 }
 .jsb-tab {
-  padding: 2px 8px;
+  padding: 2px 10px;
+  border: none;
   border-radius: 5px;
+  background: transparent;
   color: var(--vp-c-text-2);
+  font-size: 13px;
+  cursor: pointer;
+}
+.jsb-tab:hover {
+  color: var(--vp-c-text-1);
 }
 .jsb-tab.active {
   color: var(--vp-c-text-1);

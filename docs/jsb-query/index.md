@@ -30,7 +30,15 @@ looks like this:
 { "name": "JsonBank SDK Test File", "author": "jsonbank" }
 ```
 
-Hit **Run** — these call the live API right here in the page:
+Each example has a **curl** tab and a **js** tab — flip between them, then hit
+**Run** to call the live API right here. The `js` tabs use the JavaScript SDK's
+query helpers and assume this one-time setup:
+
+```js
+import { JsonBank, jsb_query_filters, $var, $raw, $json } from "jsonbank";
+
+const jsb = new JsonBank(); // public docs need no keys
+```
 
 <JsbExample doc="jsonbank/sdk-test/index.json" query="keys" />
 
