@@ -2,8 +2,8 @@
 import { ref, computed } from "vue";
 
 // A reusable, runnable JSB Query example.
-// It shows the same query two ways — a `curl` tab and a `js` tab (the JavaScript
-// SDK's query helpers) — both auto-derived from one source (the `query` + `extra`
+// It shows the same query two ways: a `curl` tab and a `js` tab (the JavaScript
+// SDK's query helpers), both auto-derived from one source (the `query` + `extra`
 // props). The Run button is shared: it does the same HTTP request and shows the
 // same JSON, since the SDK ultimately makes that same call. More language tabs
 // (Go, Python) can slot in the same way later.
@@ -18,7 +18,7 @@ const props = withDefaults(
 
 const API = "https://api.jsonbank.io/f/";
 
-// The 32 filters the query server accepts — used to decide if a `js` tab makes
+// The 32 filters the query server accepts. Used to decide if a `js` tab makes
 // sense (e.g. the "unknown filter" error example stays curl-only).
 const MODIFIERS = new Set([
   "chunk", "first", "last", "nth", "reverse", "slice", "take", "takeRight",
@@ -89,7 +89,7 @@ const jsCode = computed(() => {
     return `${parts[0]}(${parts.slice(1).map(jsArg).join(", ")})`;
   });
   const destruct = `const { ${[...used].join(", ")} } = jsb_query_filters();`;
-  // getContent accepts a single JSBQuery or an array — only use the array when chaining.
+  // getContent accepts a single JSBQuery or an array; only use the array when chaining.
   const arg =
     calls.length === 1
       ? calls[0]

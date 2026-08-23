@@ -45,8 +45,8 @@ func main() {
 
 ### Access Keys
 
-- **Public key** — read-only. Use it to `Authenticate()` and to read your own **private** documents. Public documents need no key at all.
-- **Private key** — write-only, only needed to **create**, **update** or **delete** documents.
+- **Public key**: read-only. Use it to `Authenticate()` and to read your own **private** documents. Public documents need no key at all.
+- **Private key**: write-only, only needed to **create**, **update** or **delete** documents.
 
 ### Check Authentication
 
@@ -425,8 +425,8 @@ if err != nil {
 
 Common error codes:
 
-- `notFound` — the document or folder does not exist.
-- `name.exists` — a document or folder with that name already exists.
+- `notFound`: the document or folder does not exist.
+- `name.exists`: a document or folder with that name already exists.
 
 <Note>
 <code>HasOwnDocument()</code> returns <code>false</code> instead of an error, and the
@@ -435,6 +435,6 @@ Common error codes:
 
 ## Next steps
 
-- [Concepts](/concepts/) — projects, paths, public vs private, and the key model.
-- [Webhooks](/webhooks/) — get notified when your documents change.
+- [Concepts](/concepts/): projects, paths, public vs private, and the key model.
+- [Webhooks](/webhooks/): get notified when your documents change.
 - [Browse the other SDKs](/sdks/)

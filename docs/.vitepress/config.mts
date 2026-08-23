@@ -34,7 +34,7 @@ export default defineConfig({
         // social / open graph
         ["meta", { property: "og:type", content: "website" }],
         ["meta", { property: "og:title", content: "JsonBank Documentation" }],
-        ["meta", { property: "og:description", content: "Official JsonBank Documentation and SDKs — store and serve JSON via API and SDKs." }],
+        ["meta", { property: "og:description", content: "Official JsonBank Documentation and SDKs. Store and serve JSON via API and SDKs." }],
         ["meta", { property: "og:url", content: "https://docs.jsonbank.io" }],
         ["meta", { name: "twitter:card", content: "summary" }],
         ["meta", { name: "twitter:title", content: "JsonBank Documentation" }],

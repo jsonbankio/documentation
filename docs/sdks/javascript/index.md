@@ -128,7 +128,7 @@ const content = await jsb.getContentAsString("jsonbank/sdk-test/index");
 ```
 
 ### getGithubContent()
-Grab a public json file from Github. This will read from the `default` branch of the repo.
+Get a public json file from Github. This will read from the `default` branch of the repo.
 <br>
 It returns the json parsed object.
 
@@ -211,7 +211,7 @@ const content = await jsb.getContent("jsonbank/sdk-test/index", {
 :::
 
 ### Example: get
-Grab a single value by its key.
+Get a single value by its key.
 
 ::: code-group
 
@@ -491,8 +491,8 @@ try {
 
 Common error codes:
 
-- `notFound` — the document or folder does not exist.
-- `name.exists` — a document or folder with that name already exists.
+- `notFound`: the document or folder does not exist.
+- `name.exists`: a document or folder with that name already exists.
 
 <Note>
 Some methods don't throw, they return a value instead:
@@ -503,6 +503,6 @@ and the <code>...IfNotExists()</code> methods return the existing item with <cod
 
 ## Next steps
 
-- [Concepts](/concepts/) — projects, paths, public vs private, and the key model.
-- [Webhooks](/webhooks/) — get notified when your documents change.
+- [Concepts](/concepts/): projects, paths, public vs private, and the key model.
+- [Webhooks](/webhooks/): get notified when your documents change.
 - [Browse the other SDKs](/sdks/)

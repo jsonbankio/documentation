@@ -1,11 +1,12 @@
 # JSB Query
 
 Every endpoint that returns a document can also **shape** that document for you.
-Add `?query=` to the URL and JsonBank transforms the JSON before it reaches you —
-grab a single field, slice an array, find a record, count things — without
+Add `?query=` to the URL and JsonBank transforms the JSON before it reaches you:
+grab a single field, slice an array, find a record, count things, all without
 pulling the whole document and filtering it yourself.
 
-No SDK, no setup. Just a URL. (New to JsonBank? Start with [Concepts](/concepts/).)
+No SDK or setup required, just a URL. If you're new to JsonBank, start with
+[Concepts](/concepts/).
 
 ## How a query looks
 
@@ -17,9 +18,9 @@ A query is a **filter** followed by its **arguments**, separated by dashes:
 
 That reads as `filter(arg1, arg2)`. A few real ones:
 
-- `?query=has-author` — does the document have an `author` key?
-- `?query=pick-name` — keep only the `name` field.
-- `?query=slice-0-2` — the first two items of an array.
+- `?query=has-author`: does the document have an `author` key?
+- `?query=pick-name`: keep only the `name` field.
+- `?query=slice-0-2`: the first two items of an array.
 
 ## Try it
 
@@ -30,7 +31,7 @@ looks like this:
 { "name": "JsonBank SDK Test File", "author": "jsonbank" }
 ```
 
-Each example has a **curl** tab and a **js** tab — flip between them, then hit
+Each example has a **curl** tab and a **js** tab. Flip between them, then hit
 **Run** to call the live API right here. The `js` tabs use the JavaScript SDK's
 query helpers and assume this one-time setup:
 
@@ -44,14 +45,14 @@ const jsb = new JsonBank(); // public docs need no keys
 
 <JsbExample doc="jsonbank/sdk-test/index.json" query="pick-name" />
 
-Go on — swap `pick` for `omit` and watch it flip.
+Swap `pick` for `omit` to get the opposite result.
 
 ## A bigger document
 
-Most of the fun is on arrays. The rest of this guide uses two real public docs, so
-every example is live — just hit **Run**.
+Most filters operate on arrays. The rest of this guide uses two real public docs,
+so every example below runs live.
 
-**`jsonbank/tests/countries.json`** — an object with a `countries` array (51 of them):
+**`jsonbank/tests/countries.json`** is an object with a `countries` array (51 of them):
 
 ```json
 {
@@ -62,12 +63,12 @@ every example is live — just hit **Run**.
 }
 ```
 
-**`jsonbank/tests/numbers.json`** — a plain list: `[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]`.
+**`jsonbank/tests/numbers.json`** is a plain list: `[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]`.
 
 ## Chaining filters
 
 Separate filters with a **comma** (`,`) and they run left → right, each result
-feeding the next — a little pipeline. The countries live under a `countries` key,
+feeding the next. The countries live under a `countries` key,
 so we usually `get-countries` first:
 
 <JsbExample doc="jsonbank/tests/countries.json" query="get-countries,map-name,slice-0-3" />
@@ -90,8 +91,8 @@ JavaScript. `countries[4]` is the fifth country:
 
 ## Scalar results and `$value`
 
-When a query ends on a plain value — a string, number or boolean rather than an
-object or array — JsonBank wraps it in a `$value` envelope so the response stays
+When a query ends on a plain value (a string, number or boolean rather than an
+object or array), JsonBank wraps it in a `$value` envelope so the response stays
 valid JSON:
 
 <JsbExample doc="jsonbank/tests/numbers.json" query="sum" />
@@ -100,26 +101,26 @@ Objects and arrays come back as-is, no wrapper.
 
 ## Trickier arguments: `var()`, `raw()`, `json()`
 
-Dashes separate arguments and commas separate filters — so what if an argument
-*contains* a dash or comma, or is a whole object? Move it into its own URL
+Dashes separate arguments and commas separate filters. When an argument
+*contains* a dash or comma, or is a whole object, move it into its own URL
 parameter and point at it.
 
-**`var(name)`** — use the value of `&name=…`. If it has commas, it becomes a list:
+**`var(name)`**: use the value of `&name=…`. If it has commas, it becomes a list:
 
 <JsbExample doc="jsonbank/tests/countries.json" query="get-countries,mapPick-var(fields)" extra="fields=name,capital" />
 
-**`raw(name)`** — same, but the value is taken **literally** (never split on
-commas). Handy for a single path with punctuation in it:
+**`raw(name)`**: same, but the value is taken **literally** (never split on
+commas). Use it for a single path that contains punctuation:
 
 <JsbExample doc="jsonbank/tests/countries.json" query="at-raw(path)" extra="path=countries[4].name" />
 
-**`json(name)`** — the value is parsed as **JSON**, so you can pass objects and
-arrays. Perfect for the matching filters:
+**`json(name)`**: the value is parsed as **JSON**, so you can pass objects and
+arrays. This is what the matching filters expect:
 
 <JsbExample doc="jsonbank/tests/countries.json" query="get-countries,filter-json(match),map-name" extra='match={"currency":"EUR"}' />
 
 <Note>
-Big or awkward value? <code>json()</code> also accepts base64: <code>&match=b64(eyJjdXJyZW5jeSI6IkVVUiJ9)</code>.
+For large or awkward values, <code>json()</code> also accepts base64: <code>&match=b64(eyJjdXJyZW5jeSI6IkVVUiJ9)</code>.
 </Note>
 
 ## Where you can use it
@@ -140,7 +141,7 @@ Metadata endpoints (<code>/meta/…</code>) don't return document content, so th
 ## Limits & errors
 
 Documents larger than **2&nbsp;MB** can't be queried. Errors come back as
-`{ "error": { "code": …, "message": … } }` — try an unknown filter:
+`{ "error": { "code": …, "message": … } }`. Try an unknown filter:
 
 <JsbExample doc="jsonbank/sdk-test/index.json" query="notafilter" />
 
@@ -154,14 +155,14 @@ Documents larger than **2&nbsp;MB** can't be queried. Errors come back as
 
 ## Filter reference
 
-Here's every filter, each with a button to run it. They each do one small
-transform — chain them with commas (see [Chaining](#chaining-filters)) to go
+Every filter is listed below with a button to run it. Each does one small
+transform; chain them with commas (see [Chaining](#chaining-filters)) to go
 further. Examples run against the `countries` and `numbers` docs above; the
 array/collection ones start with `get-countries` so what you get back is **that
 filter's** own output.
 
 <Note>
-Know <a href="https://lodash.com" target="_blank">lodash</a>? These will feel familiar — but you don't need it. JSB Query is its own thing; lodash is just a bonus.
+The filter names mirror their <a href="https://lodash.com" target="_blank">lodash</a> counterparts, so they'll look familiar if you've used it. Knowing lodash is not a requirement.
 </Note>
 
 **Array**
@@ -192,7 +193,7 @@ Reverse the order.
 <JsbExample doc="jsonbank/tests/numbers.json" query="reverse" />
 
 ### slice
-A sub-range by position — from `start` up to (not including) `end`.
+A sub-range by position, from `start` up to (not including) `end`.
 
 <JsbExample doc="jsonbank/tests/numbers.json" query="slice-2-5" />
 
@@ -219,12 +220,12 @@ From an array of objects, drop these keys from each one.
 **Object**
 
 ### get
-Pull out a value by path — dots for keys, `[n]` for array positions.
+Pull out a value by path: dots for keys, `[n]` for array positions.
 
 <JsbExample doc="jsonbank/tests/countries.json" query="get-countries[0].capital" />
 
 ### at
-Pull values at one or more paths — always returns an array. One path with
+Pull values at one or more paths. Always returns an array. One path with
 `raw()`, or several with a `json()` array:
 
 <JsbExample doc="jsonbank/tests/countries.json" query="at-raw(path)" extra="path=countries[4].name" />
@@ -276,7 +277,7 @@ Several of these take a **matcher**: a field name (matches where it's truthy), a
 `json()` object `{field: value}`, or a `json()` `[field, value]` pair.
 
 ### find
-The first item that matches — here by an object, then by a `[field, value]` pair:
+The first item that matches. Here by an object, then by a `[field, value]` pair:
 
 <JsbExample doc="jsonbank/tests/countries.json" query="get-countries,find-json(match)" extra='match={"region":"Europe"}' />
 
@@ -299,7 +300,7 @@ slimmed first so the result is easy to scan:
 <JsbExample doc="jsonbank/tests/countries.json" query="get-countries,mapPick-name-region,reject-json(match)" extra='match={"region":"Asia"}' />
 
 ### size
-How many — an array's length, or an object's number of keys.
+How many: an array's length, or an object's number of keys.
 
 <JsbExample doc="jsonbank/tests/countries.json" query="get-countries,size" />
 

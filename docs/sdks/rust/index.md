@@ -137,7 +137,7 @@ assert_eq!(content[2].as_object().unwrap()["name"], "github-test-array.json");
 
 ## More Methods
 
-Beyond the public reads above, the Rust SDK also supports **authenticated** operations — reading your own private documents, creating, updating and deleting documents, folders, and file uploads — the same surface as the other SDKs. Rust's types make the exact shapes self-documenting, so head to [docs.rs](https://docs.rs/jsonbank/latest/jsonbank) for the full method list and signatures.
+Beyond the public reads above, the Rust SDK also supports **authenticated** operations: reading your own private documents, creating, updating and deleting documents, folders, and file uploads. It covers the same surface as the other SDKs. Rust's types make the exact shapes self-documenting, so see [docs.rs](https://docs.rs/jsonbank/latest/jsonbank) for the full method list and signatures.
 
 ## Full Documentation
 
@@ -145,6 +145,6 @@ For more information, check out the [docs.rs](https://docs.rs/jsonbank/latest/js
 
 ## Next steps
 
-- [Concepts](/concepts/) — projects, paths, public vs private, and the key model.
-- [Webhooks](/webhooks/) — get notified when your documents change.
+- [Concepts](/concepts/): projects, paths, public vs private, and the key model.
+- [Webhooks](/webhooks/): get notified when your documents change.
 - [Browse the other SDKs](/sdks/)
