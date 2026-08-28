@@ -14,11 +14,12 @@
     "docs:preview": "vitepress preview docs"
   },
   "devDependencies": {
-    "autoprefixer": "^10.5.0",
-    "postcss": "^8.5.15",
+    "autoprefixer": "^10.5.4",
+    "npm-check-updates": "^23.1.0",
+    "postcss": "^8.5.26",
     "postcss-scss": "^4.0.9",
-    "prettier": "^3.8.3",
-    "sass": "^1.100.0",
+    "prettier": "^3.9.6",
+    "sass": "^1.103.1",
     "tailwindcss": "^3.3.5",
     "vitepress": "^1.6.4"
   }
