@@ -428,6 +428,164 @@ const folder = await jsb.createFolderIfNotExists({
 folder.exists // true
 ```
 
+## Listing
+Browse what is inside a project, one level deep.
+Use these when you do not already know the ids or paths of your documents and folders.
+
+<Note>
+These methods need your <b>public</b> api key. Call <code>authenticate()</code> before using them.
+</Note>
+
+### scanProject()
+List the documents and folders of a project together.
+Leave the options out to list the project root, or pass `folder` to list inside a folder.
+
+::: code-group
+
+```typescript [Code]
+const listing = await jsb.scanProject("sdk-test");
+
+console.log(listing.project.slug)          // "sdk-test"
+console.log(listing.documents.data.length) // documents on this page
+console.log(listing.documents.meta.total)  // documents in total
+console.log(listing.folders.data.length)   // folders on this page
+```
+
+```typescript [Result]
+type ScanProject = {
+  project: {
+    slug: string;
+    title: string;
+    access: "public" | "private";
+  };
+  // only set when a folder was listed
+  folder?: {
+    id: string;
+    name: string;
+    path: string;
+    parentFolder?: string;
+  };
+  documents: {
+    data: ContentMeta[];
+    meta: PaginationMeta;
+  };
+  folders: {
+    data: Folder[];
+    meta: PaginationMeta;
+  };
+};
+
+type PaginationMeta = {
+  page: number;
+  perPage: number;
+  total: number;
+  lastPage: number;
+};
+```
+:::
+
+Each entry in `documents.data` is a [ContentMeta](#getdocumentmeta) and each entry in `folders.data` is a [Folder](#getfolder).
+
+To scan inside a folder, pass its `id` or its `path`. The folder you asked for comes back as `listing.folder`.
+
+```typescript
+const listing = await jsb.scanProject("sdk-test", { folder: "folder" });
+
+console.log(listing.folder.path) // "folder"
+```
+
+<Note>
+<code>folder</code> is only set when you asked for one. It is <code>undefined</code> when the project root was listed.
+</Note>
+
+### listDocuments()
+Same as [scanProject](#scanproject) without the folders, so nothing you do not need is queried or paged.
+Content is not included, fetch it with [getOwnContent](#getowncontent).
+
+::: code-group
+
+```typescript [Code]
+const listing = await jsb.listDocuments("sdk-test", { perPage: 50 });
+
+for (const doc of listing.documents.data) {
+  console.log(doc.path, doc.contentSize.string);
+}
+```
+
+```typescript [Result]
+type ListDocuments = {
+  project: { slug: string; title: string; access: "public" | "private" };
+  folder?: { id: string; name: string; path: string; parentFolder?: string };
+  documents: {
+    data: ContentMeta[];
+    meta: PaginationMeta;
+  };
+};
+```
+:::
+
+### listFolders()
+Same as [scanProject](#scanproject) without the documents.
+
+::: code-group
+
+```typescript [Code]
+const listing = await jsb.listFolders("sdk-test", {
+  sort: "createdAt",
+  order: "desc"
+});
+
+for (const folder of listing.folders.data) {
+  console.log(folder.path);
+}
+```
+
+```typescript [Result]
+type ListFolders = {
+  project: { slug: string; title: string; access: "public" | "private" };
+  folder?: { id: string; name: string; path: string; parentFolder?: string };
+  folders: {
+    data: Folder[];
+    meta: PaginationMeta;
+  };
+};
+```
+:::
+
+### Listing options
+Every option is optional. Leave one out and the server default is used.
+
+[listDocuments](#listdocuments) and [listFolders](#listfolders) return a single list, so they take a single `page` and `perPage`:
+
+- **folder**: folder `id` or `path` to list inside. Leave it out to list the project root.
+- **page**: page to return. Defaults to `1`.
+- **perPage**: results per page, up to `1000`. Defaults to `100`.
+- **sort**: field to sort by, one of `name` (default), `createdAt` or `updatedAt`.
+- **order**: `asc` (default) or `desc`.
+
+[scanProject](#scanproject) returns two lists that paginate independently, so it takes a page and a size for each:
+
+- **folder**, **sort**, **order**: same as above, `sort` and `order` apply to both lists.
+- **documentsPage**, **documentsPerPage**: pagination of the documents list.
+- **foldersPage**, **foldersPerPage**: pagination of the folders list.
+
+### Paginating
+Each list is a single page. Read `meta.lastPage` to know how many there are and walk them:
+
+```typescript
+let page = 1;
+let lastPage = 1;
+
+do {
+  const {documents} = await jsb.listDocuments("sdk-test", {page, perPage: 1000});
+  lastPage = documents.meta.lastPage;
+
+  for (const doc of documents.data) {
+    console.log(doc.path);
+  }
+} while (page++ < lastPage);
+```
+
 ## Uploading Files
 Upload a json file straight from your file system. This is only available in **Node.js** through `JsonBankNode`.
 

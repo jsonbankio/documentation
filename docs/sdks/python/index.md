@@ -63,7 +63,7 @@ Public contents do not require authentication.
 ### get_document_meta()
 Get a public document `meta` details either by `id` or `path`.
 Does not return the content of the document.
-To get the content, use [get_content](#get_content) method.
+To get the content, use [get_content](#get-content) method.
 
 ::: code-group
 
@@ -143,7 +143,7 @@ result = jsb.get_github_content("jsonbankio/documentation/github-test.json")
 ```
 
 ### get_github_content_as_string()
-Same as [get_github_content](#get_github_content) but returns the content as a string.
+Same as [get_github_content](#get-github-content) but returns the content as a string.
 
 <Note>
 Referenced file must be a <b>public</b> json file.
@@ -174,7 +174,7 @@ data = jsb.get_own_content("sdk-test/index.json")
 ```
 
 ### get_own_content_as_string()
-Same as [get_own_content](#get_own_content) but returns the raw json string.
+Same as [get_own_content](#get-own-content) but returns the raw json string.
 
 ```python
 data = jsb.get_own_content_as_string("sdk-test/index.json")
@@ -183,7 +183,7 @@ data = jsb.get_own_content_as_string("sdk-test/index.json")
 
 ### get_own_document_meta()
 Get the `meta` of one of your documents either by `id` or `path`.
-Returns the same `DocumentMeta` as [get_document_meta](#get_document_meta).
+Returns the same `DocumentMeta` as [get_document_meta](#get-document-meta).
 
 ```python
 meta = jsb.get_own_document_meta("sdk-test/index.json")
@@ -237,7 +237,7 @@ class NewDocument:
 :::
 
 ### create_document_if_not_exists()
-Same as [create_document](#create_document), but if the document already exists it is fetched and returned instead of raising.
+Same as [create_document](#create-document), but if the document already exists it is fetched and returned instead of raising.
 
 ```python
 doc = jsb.create_document_if_not_exists(
@@ -316,7 +316,7 @@ class FolderStats:
 :::
 
 ### get_folder_with_stats()
-Same as [get_folder](#get_folder) but also fills in `stats` (how many documents and folders are inside).
+Same as [get_folder](#get-folder) but also fills in `stats` (how many documents and folders are inside).
 
 ```python
 folder = jsb.get_folder_with_stats("sdk-test/folder")
@@ -337,7 +337,7 @@ folder = jsb.create_folder(
 ```
 
 ### create_folder_if_not_exists()
-Same as [create_folder](#create_folder), but if the folder already exists it is fetched and returned instead of raising.
+Same as [create_folder](#create-folder), but if the folder already exists it is fetched and returned instead of raising.
 
 ```python
 folder = jsb.create_folder_if_not_exists(
@@ -347,6 +347,164 @@ folder = jsb.create_folder_if_not_exists(
 
 # when it already existed
 folder.exists  # True
+```
+
+## Listing
+Browse what is inside a project, one level deep.
+Use these when you do not already know the ids or paths of your documents and folders.
+
+<Note>
+These methods need your <b>public</b> api key. Call <code>authenticate()</code> before using them.
+</Note>
+
+### scan_project()
+List the documents and folders of a project together.
+Leave the options out to list the project root, or pass `folder` to list inside a folder.
+
+::: code-group
+
+```python [Code]
+listing = jsb.scan_project("sdk-test")
+
+print(listing.project.slug)          # sdk-test
+print(len(listing.documents.data))   # documents on this page
+print(listing.documents.meta.total)  # documents in total
+print(len(listing.folders.data))     # folders on this page
+```
+
+```python [Result]
+@dataclass
+class ScanProjectResponse:
+    project: ListedProject
+    documents: PaginatedDocuments
+    folders: PaginatedFolders
+    # None when the project root was listed
+    folder: Optional[ListedFolder] = None
+
+@dataclass
+class ListedProject:
+    slug: str
+    title: str
+    access: str
+
+@dataclass
+class ListedFolder:
+    id: str
+    name: str
+    path: str
+    parent_folder: Optional[str] = None
+
+@dataclass
+class PaginatedDocuments:
+    data: List[DocumentMeta]
+    meta: PaginationMeta
+
+@dataclass
+class PaginatedFolders:
+    data: List[Folder]
+    meta: PaginationMeta
+
+@dataclass
+class PaginationMeta:
+    page: int
+    per_page: int
+    total: int
+    last_page: int
+```
+:::
+
+Each entry in `documents.data` is a [DocumentMeta](#get-document-meta) and each entry in `folders.data` is a [Folder](#get-folder).
+
+To scan inside a folder, pass its `id` or its `path`. The folder you asked for comes back as `listing.folder`.
+
+```python
+listing = jsb.scan_project("sdk-test", folder="folder")
+
+print(listing.folder.path)  # folder
+```
+
+<Note>
+<code>folder</code> is only set when you asked for one. It is <code>None</code> when the project root was listed.
+</Note>
+
+### list_documents()
+Same as [scan_project](#scan-project) without the folders, so nothing you do not need is queried or paged.
+Content is not included, fetch it with [get_own_content](#get-own-content).
+
+::: code-group
+
+```python [Code]
+listing = jsb.list_documents("sdk-test", per_page=50)
+
+for doc in listing.documents.data:
+    print(doc.path, doc.content_size.string)
+```
+
+```python [Result]
+@dataclass
+class ListDocumentsResponse:
+    project: ListedProject
+    documents: PaginatedDocuments
+    folder: Optional[ListedFolder] = None
+```
+:::
+
+### list_folders()
+Same as [scan_project](#scan-project) without the documents.
+
+::: code-group
+
+```python [Code]
+listing = jsb.list_folders("sdk-test", sort="createdAt", order="desc")
+
+for folder in listing.folders.data:
+    print(folder.path)
+```
+
+```python [Result]
+@dataclass
+class ListFoldersResponse:
+    project: ListedProject
+    folders: PaginatedFolders
+    folder: Optional[ListedFolder] = None
+```
+:::
+
+### Listing options
+All options are keyword-only and optional. Leave one out and the server default is used.
+
+[list_documents](#list-documents) and [list_folders](#list-folders) return a single list, so they take a single `page` and `per_page`:
+
+- **folder**: folder `id` or `path` to list inside. Leave it out to list the project root.
+- **page**: page to return. Defaults to `1`.
+- **per_page**: results per page, up to `1000`. Defaults to `100`.
+- **sort**: field to sort by, one of `"name"` (default), `"createdAt"` or `"updatedAt"`.
+- **order**: `"asc"` (default) or `"desc"`.
+
+[scan_project](#scan-project) returns two lists that paginate independently, so it takes a page and a size for each:
+
+- **folder**, **sort**, **order**: same as above, `sort` and `order` apply to both lists.
+- **documents_page**, **documents_per_page**: pagination of the documents list.
+- **folders_page**, **folders_per_page**: pagination of the folders list.
+
+<Note>
+<code>sort</code> and <code>order</code> are typed as <code>Literal</code>, so your editor will autocomplete the accepted values.
+</Note>
+
+### Paginating
+Each list is a single page. Read `meta.last_page` to know how many there are and walk them:
+
+```python
+page, last_page = 1, 1
+
+while page <= last_page:
+    listing = jsb.list_documents("sdk-test", page=page, per_page=1000)
+    last_page = listing.documents.meta.last_page
+
+    for doc in listing.documents.data:
+        print(doc.path)
+
+    page += 1
 ```
 
 ## Uploading Files

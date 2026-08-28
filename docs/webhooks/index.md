@@ -44,8 +44,8 @@ For now only <b>File</b> events are supported.
 
 #### File Events
 
-- [file.updated](#fileupdated) - occurs when a file is updated.
-- [file.deleted](#filedeleted) - occurs when a file is deleted.
+- [file.updated](#file-updated) - occurs when a file is updated.
+- [file.deleted](#file-deleted) - occurs when a file is deleted.
 
 ### file.updated
 
